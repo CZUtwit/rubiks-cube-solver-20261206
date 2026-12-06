@@ -2657,7 +2657,7 @@ const cubes = ids.map((id) => ({
   spentOn: 0,
 }));
 
-const TOTAL = 35000000;
+const TOTAL = 38000000;
 let spent = 0;
 
 function run(c, budget, beamPct) {
@@ -2676,7 +2676,7 @@ for (const c of cubes) run(c, r1, 45);
 // in large chunks so the depth-first enumeration can push through its deep levels.
 while (TOTAL - spent >= 1000000) {
   const cand = cubes
-    .filter((c) => !c.best || (!c.best.proven && c.best.moves > 17))
+    .filter((c) => !c.best || (!c.best.proven && c.best.moves > 16))
     .sort((a, b) => {
       const am = a.best ? a.best.moves : 99;
       const bm = b.best ? b.best.moves : 99;
@@ -2684,12 +2684,12 @@ while (TOTAL - spent >= 1000000) {
     });
   if (!cand.length) break;
   const c = cand[0];
-  run(c, Math.min(TOTAL - spent, 6000000), 15);
+  run(c, Math.min(TOTAL - spent, 6000000), 8);
 }
 
 // Safety net: every cube must be answered.
 for (const c of cubes) {
-  if (!c.best) run(c, 20000000, 45);
+  if (!c.best) run(c, 8000000, 45);
 }
 
 for (const c of cubes) {
