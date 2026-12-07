@@ -12,3 +12,10 @@ over the three axes, guided by pruning tables (twist/flip/slice joints, a symmet
 corner joint table, and a UD-edge joint table). Phase 2 is solved optimally with IDA*.
 Incumbent solutions are improved by window re-optimisation. All budgets count search
 nodes rather than time, so the output is deterministic.
+
+v3 speeds the same search up so a larger node budget fits the wall clock: table
+construction uses packed transition tables and deduplicated BFS frontiers, the DFS
+enumerates its last two moves directly and passes lower bounds down instead of
+recomputing them, per-cube DFS progress survives interleaved allocation rounds, and
+the budget allocation (80M nodes, 40% in round 1, then 12M chunks to the longest
+solutions) was tuned on the practice set.
